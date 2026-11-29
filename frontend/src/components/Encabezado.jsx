@@ -1,14 +1,23 @@
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 function Encabezado() {
   return (
-    <header className="flex items-center justify-between bg-slate-900 px-6 py-4 text-white">
-      <h1 className="text-2xl font-bold">Golpark</h1>
-      <nav className="flex gap-4 text-sm">
-        <Link to="/" className="hover:text-orange-300">Inicio</Link>
-        <Link to="/turnos" className="hover:text-orange-300">Turnos</Link>
-        <Link to="/mis-reservas" className="hover:text-orange-300">Mis reservas</Link>
-      </nav>
+    <header className="bg-emerald-950 text-white shadow-lg shadow-emerald-950/15">
+      <div className="mx-auto flex w-[calc(100%-2rem)] max-w-6xl flex-col gap-3 py-4 sm:min-h-[78px] sm:w-[calc(100%-3rem)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:py-0">
+        <Link className="flex items-center gap-3 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300" to="/" aria-label="GolPark, inicio">
+          <span className="grid size-[42px] shrink-0 place-items-center rounded-xl border border-white/20 bg-lime-300 text-lg font-black tracking-tighter text-emerald-950" aria-hidden="true">GP</span>
+          <span className="grid gap-px">
+            <h1 className="m-0 text-[22px] font-extrabold tracking-tight">GolPark</h1>
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-white/70">Fútbol 5 · Canchas sintéticas</span>
+          </span>
+        </Link>
+        <nav className="flex gap-1 overflow-x-auto sm:items-center" aria-label="Navegación principal">
+          <NavLink to="/" end className="whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-[13px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 aria-[current=page]:border-lime-300/30 aria-[current=page]:bg-lime-300/10 aria-[current=page]:text-lime-300 sm:text-sm">Inicio</NavLink>
+          <NavLink to="/turnos" className="whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-[13px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 aria-[current=page]:border-lime-300/30 aria-[current=page]:bg-lime-300/10 aria-[current=page]:text-lime-300 sm:text-sm">Turnos</NavLink>
+          <NavLink to="/mis-reservas" className="whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-[13px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 aria-[current=page]:border-lime-300/30 aria-[current=page]:bg-lime-300/10 aria-[current=page]:text-lime-300 sm:text-sm">Mis reservas</NavLink>
+          <NavLink to="/login" className="whitespace-nowrap rounded-full border border-transparent px-3 py-2 text-[13px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 aria-[current=page]:border-lime-300/30 aria-[current=page]:bg-lime-300/10 aria-[current=page]:text-lime-300 sm:text-sm">Ingresar</NavLink>
+        </nav>
+      </div>
     </header>
   );
 }

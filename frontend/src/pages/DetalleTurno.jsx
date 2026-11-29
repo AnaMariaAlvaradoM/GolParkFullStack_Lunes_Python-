@@ -4,6 +4,7 @@ import FormularioReserva from "../components/FormularioReserva.jsx";
 import { obtenerTurno } from "../services/turnosService.js";
 import { crearReserva } from "../services/reservasService.js";
 import { formatearPrecio } from "../utils/formato.js";
+import { mensajeDeError } from "../utils/errores.js";
 
 function DetalleClase() {
   const { id } = useParams();
@@ -18,11 +19,7 @@ function DetalleClase() {
         const datos = await obtenerTurno(id);
         setTurno(datos);
       } catch (falla) {
-        if (falla.response?.status === 404) {
-          setError("Ese turno no existe.");
-        } else {
-          setError("No pudimos conectar con el servidor. Intenta más tarde.");
-        }
+        setError(mensajeDeError(falla));
       }
     }
     cargar();
@@ -34,34 +31,36 @@ function DetalleClase() {
       navigate("/mis-reservas");
       return true
     } catch (falla) {
-      if (falla.response?.status === 409) {
-        setErrorReserva("Ese turno ya está ocupado.");
-        return false
-      } else {
-        setErrorReserva("No pudimos guardar tu reserva. Intenta de nuevo en un momento.");
-        return false
-      }
+        setErrorReserva(mensajeDeError(falla));
     }
   }
 
   if (error) {
-    return <p className="font-bold text-red-600">{error}</p>;
+    return <p className="rounded-xl border border-red-200 bg-red-50 p-5 font-semibold text-red-800" role="alert">{error}</p>;
   }
 
   if (turno === null) {
-    return <p className="text-slate-600">Cargando turno...</p>;
+    return <p className="rounded-xl border border-emerald-100 bg-white p-5 font-semibold text-slate-600" role="status">Cargando turno...</p>;
   }
 
   return (
-    <section className="max-w-xl">
-      {<Link to="/turnos" className="text-sm font-bold text-orange-700 underline">
-        ← Todos los Turnos
-      </Link>}
-      <h2 className="mt-3 text-2xl font-bold">{turno.cancha}</h2>
-      <p>Hora: {turno.hora}</p>
-      <p>Precio: {formatearPrecio(turno.precio)}</p>
+    <section className="mx-auto grid max-w-5xl items-start gap-6 md:grid-cols-[0.85fr_1fr]">
+      <div className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-8">
+        <Link to="/turnos" className="inline-flex items-center gap-2 text-sm font-extrabold text-emerald-700 no-underline hover:text-emerald-950 hover:underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-amber-500">← Todos los turnos</Link>
+        <p className="mb-3 mt-6 inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.13em] text-emerald-700">
+          <span className="size-2 rounded-full bg-emerald-600" aria-hidden="true" />
+          DETALLE DEL TURNO
+        </p>
+        <h2 className="mb-5 text-3xl font-extrabold tracking-tight text-emerald-950">{turno.cancha}</h2>
+        <div className="border-t border-emerald-50 py-4 text-slate-600">
+          <p className="m-0 font-semibold text-slate-800">Hora: {turno.hora}</p>
+        </div>
+        <div className="border-t border-emerald-50 py-4 text-slate-600">
+          <p className="m-0 font-bold text-emerald-950">Precio: {formatearPrecio(turno.precio)}</p>
+        </div>
+      </div>
       {errorReserva ? (
-        <p className="font-bold text-red-600">{errorReserva}</p>
+        <p className="rounded-xl border border-red-200 bg-red-50 p-5 font-semibold text-red-800" role="alert">{errorReserva}</p>
       ) : (
         <FormularioReserva onReservar={confirmar} deshabilitado={turno.disponible === false}/>
       )}
