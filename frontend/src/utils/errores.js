@@ -5,8 +5,8 @@ export function mensajeDeError(error) {
   }
 
   if (error.response.status === 404) {
-    return "Ese turno no existe.";
-  }
+  return error.response.data?.detail || "Ese turno no existe.";
+}
 
   if (error.response.status === 409) {
     return error.response.data.detail;
