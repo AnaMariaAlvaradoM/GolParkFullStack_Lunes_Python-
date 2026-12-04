@@ -55,7 +55,7 @@ export async function funcion(ruta, nombre) {
 }
 
 // ------------------------------------------------------------
-// Servidor falso de GolPark (responde como la API de la Fase 3)
+// Servidor falso de GolPark (responde como la API de la Fase 3, y desde la Fase 5 también cancela)
 // ------------------------------------------------------------
 const TURNOS = [
   { id: 1, cancha: "Cancha 1", hora: "6:00 p. m.", precio: 120000, disponible: true },
@@ -73,9 +73,10 @@ export function servidorFalso(opciones = {}) {
     apagado: Boolean(opciones.apagado),
     conflicto: Boolean(opciones.conflicto),
     turnos: structuredClone(TURNOS),
-    reservas: [],
+    reservas: structuredClone(opciones.reservas || []),
     peticiones: [],
   };
+  servidor.siguienteId = servidor.reservas.reduce((mayor, r) => Math.max(mayor, r.id), 0) + 1;
   return servidor;
 }
 
@@ -126,7 +127,7 @@ export async function manejarPeticion(config) {
     }
     turno.disponible = false;
     const reserva = {
-      id: servidor.reservas.length + 1,
+      id: servidor.siguienteId++,
       turno_id: turno.id,
       equipo: cuerpo.equipo,
       celular: cuerpo.celular,
@@ -135,6 +136,16 @@ export async function manejarPeticion(config) {
     };
     servidor.reservas.push(reserva);
     return responder(config, 201, reserva);
+  }
+
+  const unaReserva = ruta.match(/^\/reservas\/(\w+)$/);
+  if (metodo === "DELETE" && unaReserva) {
+    const posicion = servidor.reservas.findIndex((r) => String(r.id) === unaReserva[1]);
+    if (posicion === -1) return responder(config, 404, { detail: "Esa reserva no existe." });
+    const [reserva] = servidor.reservas.splice(posicion, 1);
+    const turno = servidor.turnos.find((t) => t.id === reserva.turno_id);
+    if (turno) turno.disponible = true;
+    return responder(config, 204, "");
   }
 
   return responder(config, 404, { detail: "Not Found" });
