@@ -29,3 +29,4 @@ npm run dev
 | GET | `/turnos/{turno_id}` | 200 · un turno · 404 si no existe |
 | POST | `/reservas` | 201 · reserva creada · 404 · 409 turno ocupado · 422 datos inválidos |
 | GET | `/reservas` | 200 · lista de reservas |
+| DELETE | `/reservas/{reserva_id}` | 204 · reserva cancelada y turno liberado · 404 si no existe |

@@ -3,7 +3,7 @@ import { formatearPrecio } from "../utils/formato.js";
 function TarjetaTurno({ turno, onReservar }) {
   return (
     <article
-      className={`flex w-64 flex-col gap-2 rounded-xl border-t-[6px] bg-white p-5 shadow-md ${
+      className={`flex w-full flex-col gap-2 rounded-xl border-t-[6px] bg-white p-5 shadow-md ${
         turno.disponible ? "border-[#2fb36d]" : "border-[#9aa5a0] opacity-75"
       }`}
     >
