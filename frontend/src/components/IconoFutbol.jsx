@@ -9,7 +9,7 @@ export default function IconoFutbol({ className = 'text-3xl' }) {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`inline-block h-[1em] w-[1.5em] shrink-0 ${className}`}
+      className={`inline-block h-[1em] w-auto shrink-0 ${className}`}
     >
       <rect x="2" y="2" width="68" height="44" rx="3" />
       <path d="M36 2v44M2 14h11v20H2m68-20H59v20h11" />

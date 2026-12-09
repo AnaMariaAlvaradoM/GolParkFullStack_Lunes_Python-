@@ -2,7 +2,7 @@ from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from datos import reservas, turnos
+from datos import contador_reservas, reservas, turnos
 
 app = FastAPI()
 
@@ -59,7 +59,7 @@ def crear_reserva(datos: DatosReserva):
         )
 
     reserva = {
-        "id": len(reservas) + 1,
+        "id": next(contador_reservas),
         "turno_id": turno["id"],
         "equipo": datos.equipo,
         "celular": datos.celular,
@@ -76,3 +76,21 @@ def crear_reserva(datos: DatosReserva):
 @app.get("/reservas")
 def listar_reservas():
     return reservas
+
+
+@app.delete("/reservas/{reserva_id}", status_code=status.HTTP_204_NO_CONTENT)
+def cancelar_reserva(reserva_id: int):
+    reserva = next((item for item in reservas if item["id"] == reserva_id), None)
+
+    if reserva is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Esa reserva no existe.",
+        )
+
+    reservas.remove(reserva)
+
+    for turno in turnos:
+        if turno["id"] == reserva["turno_id"]:
+            turno["disponible"] = True
+            break

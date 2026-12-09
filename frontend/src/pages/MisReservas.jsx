@@ -1,12 +1,23 @@
 import { useEffect, useState } from 'react';
 import ListaReservas from '../components/ListaReservas';
-import { listarReservas } from '../services/reservasService';
+import { cancelarReserva, listarReservas } from '../services/reservasService';
 import { mensajeDeError } from '../utils/errores.js';
 
 export default function MisReservas() {
   const [reservas, setReservas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+  const [errorCancelacion, setErrorCancelacion] = useState('');
+
+  const manejarCancelacion = async (id) => {
+    setErrorCancelacion('');
+    try {
+      await cancelarReserva(id);
+      setReservas((reservasActuales) => reservasActuales.filter((reserva) => reserva.id !== id));
+    } catch (errorApi) {
+      setErrorCancelacion(mensajeDeError(errorApi));
+    }
+  };
 
   useEffect(() => {
     listarReservas()
@@ -31,7 +42,12 @@ export default function MisReservas() {
         <h1 className="mt-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">Mis reservas</h1>
         <p className="mt-3 max-w-2xl text-slate-600">Consulta aquí los partidos que reservaste.</p>
       </div>
-      <ListaReservas reservas={reservas} />
+      {errorCancelacion && (
+        <p role="alert" className="mb-4 rounded-xl bg-red-50 px-4 py-3 font-medium text-red-800">
+          {errorCancelacion}
+        </p>
+      )}
+      <ListaReservas reservas={reservas} onCancelar={manejarCancelacion} />
     </section>
   );
 }

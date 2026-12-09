@@ -1,7 +1,7 @@
 import FondoCancha from './FondoCancha';
 import IconoFutbol from './IconoFutbol';
 
-export default function ListaReservas({ reservas }) {
+export default function ListaReservas({ reservas, onCancelar }) {
   if (reservas.length === 0) {
     return (
       <p className="rounded-2xl border border-dashed border-emerald-900/20 bg-white/70 px-6 py-10 text-center font-medium text-slate-600">
@@ -27,6 +27,13 @@ export default function ListaReservas({ reservas }) {
               <p className="mt-4 border-t border-emerald-900/10 pt-4 text-sm text-slate-600">
                 {reserva.cancha} · {reserva.hora} · {reserva.equipo}
               </p>
+              <button
+                type="button"
+                onClick={() => onCancelar(reserva.id)}
+                className="mt-4 rounded-xl bg-red-700 px-4 py-2 font-bold text-white transition hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-500/25"
+              >
+                Cancelar
+              </button>
             </div>
           </article>
         </li>

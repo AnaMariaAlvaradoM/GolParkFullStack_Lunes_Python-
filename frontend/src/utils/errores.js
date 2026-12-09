@@ -6,7 +6,7 @@ export function mensajeDeError(error) {
   const { status, data } = error.response;
 
   if (status === 404) {
-    return "Ese turno no existe.";
+    return data?.detail || "Ese turno no existe.";
   }
 
   if (status === 409) {

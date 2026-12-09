@@ -11,3 +11,8 @@ export async function listarReservas() {
   const respuesta = await API.get(`/reservas`);
   return respuesta.data;
 }
+
+export async function cancelarReserva(id) {
+  const respuesta = await API.delete(`/reservas/${id}`);
+  return respuesta.data;
+}

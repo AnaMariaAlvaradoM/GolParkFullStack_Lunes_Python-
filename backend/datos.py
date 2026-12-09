@@ -1,3 +1,5 @@
+from itertools import count
+
 turnos = [
     { "id": 1, "cancha": "Cancha 1", "hora": "6:00 p. m.", "precio": 120000, "disponible": True, },
     { "id": 2, "cancha": "Cancha 1", "hora": "7:00 p. m.", "precio": 150000, "disponible": False, },
@@ -8,3 +10,4 @@ turnos = [
 ]
 
 reservas = []
+contador_reservas = count(1)
