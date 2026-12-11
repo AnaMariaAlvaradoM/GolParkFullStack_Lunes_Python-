@@ -1,4 +1,8 @@
-import { Link } from "react-router";
+import { NavLink } from "react-router";
+
+function claseEnlace({ isActive }) {
+  return isActive ? "text-lime-300 underline underline-offset-4" : "hover:text-lime-300";
+}
 
 export default function Encabezado() {
   return (
@@ -9,9 +13,10 @@ export default function Encabezado() {
       </div>
       <p className="mt-2 text-slate-300">Reserva tu cancha de fútbol 5</p>
       <nav className="mt-4 flex justify-center gap-6 text-sm font-semibold">
-        <Link to="/" className="hover:text-lime-300">Inicio</Link>
-        <Link to="/turnos" className="hover:text-lime-300">Turnos</Link>
-        <Link to="/mis-reservas" className="hover:text-lime-300">Mis reservas</Link>
+        <NavLink to="/" end className={claseEnlace}>Inicio</NavLink>
+        <NavLink to="/turnos" className={claseEnlace}>Turnos</NavLink>
+        <NavLink to="/mis-reservas" className={claseEnlace}>Mis reservas</NavLink>
+        <NavLink to="/login" className={claseEnlace}>Ingresar</NavLink>
       </nav>
     </header>
   );
