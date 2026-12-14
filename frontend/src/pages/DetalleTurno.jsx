@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router";
 import { obtenerTurno } from "../services/turnosService.js";
 import { crearReserva } from "../services/reservasService.js";
 import { formatearPrecio } from "../utils/formato.js";
+import { mensajeDeError } from "../utils/errores.js";
 import FormularioReserva from "../components/FormularioReserva.jsx";
 
 export default function DetalleTurno() {
@@ -19,12 +20,8 @@ export default function DetalleTurno() {
         setTurno(datos);
         setCargando(false);
       })
-      .catch((err) => {
-        if (err.response?.status === 404) {
-          setErrorCarga("Ese turno no existe.");
-        } else {
-          setErrorCarga("No pudimos conectar con el servidor. Intenta más tarde.");
-        }
+      .catch((error) => {
+        setErrorCarga(mensajeDeError(error));
         setCargando(false);
       });
   }, [id]);
@@ -38,16 +35,8 @@ export default function DetalleTurno() {
       });
       navigate("/mis-reservas");
       return true;
-    } catch (err) {
-      if (err.response?.status === 409) {
-        setErrorReserva(err.response.data?.detail || "Ese turno ya está ocupado.");
-      } else if (err.code === "ERR_NETWORK" || !err.response) {
-        setErrorReserva("No pudimos conectar con el servidor. Intenta más tarde.");
-      } else if (err.response?.status === 404) {
-        setErrorReserva("Ese turno no existe.");
-      } else {
-        setErrorReserva(err.response?.data?.detail || "Ocurrió un error inesperado. Intenta de nuevo.");
-      }
+    } catch (error) {
+      setErrorReserva(mensajeDeError(error));
       return false;
     }
   };

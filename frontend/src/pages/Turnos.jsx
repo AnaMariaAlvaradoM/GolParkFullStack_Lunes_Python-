@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { listarTurnos } from "../services/turnosService.js";
 import ListaTurnos from "../components/ListaTurnos.jsx";
+import { mensajeDeError } from "../utils/errores.js";
 
 export default function Turnos() {
   const [turnos, setTurnos] = useState([]);
@@ -15,8 +16,8 @@ export default function Turnos() {
         setTurnos(datos);
         setCargando(false);
       })
-      .catch(() => {
-        setError("No pudimos conectar con el servidor. Intenta más tarde.");
+      .catch((error) => {
+        setError(mensajeDeError(error));
         setCargando(false);
       });
   }, []);

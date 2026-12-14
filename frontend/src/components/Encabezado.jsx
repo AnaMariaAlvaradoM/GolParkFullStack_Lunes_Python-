@@ -37,6 +37,16 @@ export default function Encabezado() {
           >
             Mis reservas
           </NavLink>
+          <NavLink
+            to="/login"
+            className={({ isActive }) =>
+              isActive
+                ? "text-white underline underline-offset-4 font-semibold"
+                : "text-emerald-100 hover:text-white transition"
+            }
+          >
+            Ingresar
+          </NavLink>
         </nav>
       </div>
     </header>
