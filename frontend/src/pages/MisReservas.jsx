@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import ListaReservas from "../components/ListaReservas.jsx";
 import { listarReservas } from "../services/reservasService.js";
+import { mensajeDeError } from "../utils/errores.js";
 
 function MisReservas() {
   const [reservas, setReservas] = useState(null);
@@ -10,8 +12,8 @@ function MisReservas() {
       try {
         const datos = await listarReservas();
         setReservas(datos);
-      } catch {
-        setError("No pudimos cargar tus reservas. Revisa tu conexión e intenta de nuevo.");
+      } catch (falla) {
+        setError(mensajeDeError(falla));
       }
     }
     cargar();
@@ -27,20 +29,14 @@ function MisReservas() {
 
   return (
     <section className="rounded-lg border border-slate-200 bg-white p-4">
-      <h2 className="mb-2 text-xl font-bold">Mis reservas({reservas.length})</h2>
-      {reservas.length === 0 ? (
-        <p className="text-slate-600">Aún no tienes reservas.</p>
-      ) : (
-        <ul className="list-disc pl-5">
-          {reservas.map((reserva) => (
-            <li key={reserva.id}>
-              {reserva.cancha} · {reserva.hora} · {reserva.equipo}
-            </li>
-          ))}
-        </ul>
-      )}
+      <h2 className="mb-2 text-xl font-bold">Mis reservas</h2>
+      <ListaReservas reservas={reservas} />
     </section>
   );
 }
 
 export default MisReservas;
+
+
+
+

@@ -21,7 +21,7 @@ function renderizar() {
             data-id="${turno.id}"
             ${turno.disponible ? "" : "disabled"}
           >
-            ${turno.disponible ? "Reservar" : "No disponible"}
+            ${turno.disponible ? "Reservar" : "Ocupado"}
           </button>
         </article>
       `,

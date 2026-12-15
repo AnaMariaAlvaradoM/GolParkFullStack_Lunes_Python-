@@ -4,6 +4,7 @@ import FormularioReserva from "../components/FormularioReserva.jsx";
 import { obtenerTurno } from "../services/turnosService.js";
 import { crearReserva } from "../services/reservasService.js";
 import { formatearPrecio } from "../utils/formato.js";
+import { mensajeDeError } from "../utils/errores.js";
 
 function DetalleTurno() {
   const { id } = useParams();
@@ -18,29 +19,19 @@ function DetalleTurno() {
         const datos = await obtenerTurno(id);
         setTurno(datos);
       } catch (falla) {
-        if (falla.response?.status === 404) {
-          setError("Ese turno no existe.");
-        } else {
-          setError("No pudimos conectar con el servidor. Intenta más tarde.");
-        }
+        setError(mensajeDeError(falla));
       }
     }
-
     cargar();
   }, [id]);
 
   async function confirmar(datos) {
     try {
-      await crearReserva({ ...datos, turno_id: turno.id });
+      await crearReserva({ turno_id: turno.id, ...datos });
       navigate("/mis-reservas");
       return true;
     } catch (falla) {
-      if (falla.response?.status === 409) {
-        setErrorReserva(falla.response.data?.detail || "Ese turno ya está ocupado.");
-        setTurno((actual) => ({ ...actual, disponible: false }));
-      } else {
-        setErrorReserva("No pudimos guardar tu reserva. Intenta de nuevo en un momento.");
-      }
+      setErrorReserva(mensajeDeError(falla));
       return false;
     }
   }
@@ -71,3 +62,5 @@ function DetalleTurno() {
 }
 
 export default DetalleTurno;
+
+
