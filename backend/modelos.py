@@ -19,3 +19,14 @@ class Reserva(ReservaCrear):
     id: int
     cancha: str
     hora: str
+
+
+class Usuario(BaseModel):
+    id: int
+    nombre: str
+    correo: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
